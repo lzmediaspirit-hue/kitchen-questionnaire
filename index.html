@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>המטבח שמתאים לכם</title>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><meta property="og:title" content="המטבח שמתאים לכם"><meta property="og:description" content="שאלון קצר לתכנון המטבח שלכם. ממלאים בטלפון ושולחים PDF בוואטסאפ."><meta property="og:image" content="https://lzmediaspirit-hue.github.io/kitchen-questionnaire/preview.png"><meta property="og:url" content="https://lzmediaspirit-hue.github.io/kitchen-questionnaire/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#2F5D57"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%232F5D57%22/%3E%3Cpath d=%22M7 12h18M7 12v13h18V12M12 18h8%22 stroke=%22white%22 stroke-width=%222.5%22 fill=%22none%22/%3E%3C/svg%3E"></head><body><title>המטבח שמתאים לכם</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@500;700&display=swap">
@@ -75,6 +75,7 @@ footer.nav .wrap{display:flex;gap:10px;padding-block:10px;align-items:center}
 .sum dd.empty{color:var(--muted);font-style:italic}
 .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:6px 0 10px}
 .note{font-size:14px;color:var(--muted)}
+.linkbtn{background:none;border:0;padding:0 4px;color:var(--accent);font:700 14px var(--f-body);text-decoration:underline;cursor:pointer}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:20;max-width:90vw}
 @media (max-width:420px){.brand{font-size:16px}h1{font-size:24px}.styles{gap:8px}.opt{font-size:15px;padding:8px 12px}}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
@@ -547,6 +548,7 @@ const UI = {
   noSave:T("שמירת PDF לא זמינה בתצוגה הזו. פתחו את הקישור בדפדפן בטלפון או במחשב.","Saving a PDF isn't available in this view. Open the link in a browser on your phone or computer."),
   saved:T("נשמר","Saved"), copied:T("הסיכום הועתק","Summary copied"), declined:T("השמירה בוטלה","Save cancelled"), failed:T("לא הצלחנו לשמור. נסו שוב.","Couldn't save. Try again."),
   making:T("מכינים PDF…","Making the PDF…"),
+  needContact:T("כדאי להוסיף שם וטלפון כדי שנדע של מי ה־PDF.","Add your name and phone so we know whose PDF this is."), addDetails:T("הוספת פרטים","Add details"),
   restart:T("ניקוי כל התשובות","Clear all answers"), sure:T("ללחוץ שוב כדי לנקות","Tap again to clear"),
   thanks:T("תודה! התשובות יעזרו לנו ליצור מטבח שבאמת מתאים לכם. את המידות, התשתיות והפרזול המדויק נבדוק יחד לפני הייצור.","Thank you! Your answers help us create a kitchen that truly fits you. We'll check exact sizes, services and hardware together before production."),
   steps:T("חלקים","Parts"), of:T("מתוך","of"), cm:T("ס״מ","cm")
@@ -677,6 +679,7 @@ function renderSummary(){
     <button class="btn primary" type="button" id="b-pdf" hidden>${ICON.pdf}${esc(L(UI.savePdf))}</button>
 </div>
     <p class="note" id="save-note">${esc(L(UI.saveNote))}</p>`;
+  if(!S.client.name.trim() || !S.client.phone.trim()) h += `<p class="limit">${esc(L(UI.needContact))} <button type="button" class="linkbtn" data-goto="0">${esc(L(UI.addDetails))}</button></p>`;
   h += `<div class="sum"><h3>${esc(L(UI.details))}<button type="button" data-goto="0">${esc(L(UI.edit))}</button></h3><dl>
     <dt>${esc(L(UI.name))}</dt><dd class="${S.client.name?"":"empty"}">${esc(S.client.name||L(UI.none))}</dd>
     <dt>${esc(L(UI.phone))}</dt><dd class="${S.client.phone?"":"empty"}" dir="ltr" style="text-align:start">${esc(S.client.phone||L(UI.none))}</dd>
